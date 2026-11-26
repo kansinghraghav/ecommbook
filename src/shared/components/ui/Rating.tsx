@@ -10,18 +10,26 @@ export interface RatingProps {
 const STAR_PATH =
   'M12 2.5l2.94 5.96 6.58.96-4.76 4.64 1.12 6.55L12 17.52l-5.88 3.09 1.12-6.55L2.48 9.42l6.58-.96L12 2.5z'
 
-function Star({ fill }: { fill: number }) {
-  const id = `star-${Math.round(fill * 100)}`
+function StarShape({ className }: { className: string }) {
   return (
-    <svg viewBox="0 0 24 24" className="size-4 shrink-0" aria-hidden="true" focusable="false">
-      <defs>
-        <linearGradient id={id}>
-          <stop offset={`${fill * 100}%`} stopColor="var(--color-star)" />
-          <stop offset={`${fill * 100}%`} stopColor="var(--color-line)" />
-        </linearGradient>
-      </defs>
-      <path d={STAR_PATH} fill={`url(#${id})`} />
+    <svg viewBox="0 0 24 24" className={className} fill="currentColor" aria-hidden="true" focusable="false">
+      <path d={STAR_PATH} />
     </svg>
+  )
+}
+
+/**
+ * A grey star with a gold star clipped to `fill` (0 to 1) of its width on top.
+ * Clipping with overflow avoids SVG gradients, whose `id`s would be duplicated across every card.
+ */
+function Star({ fill }: { fill: number }) {
+  return (
+    <span className="relative inline-block size-4 shrink-0">
+      <StarShape className="absolute inset-0 size-4 text-line" />
+      <span className="absolute inset-y-0 left-0 overflow-hidden" style={{ width: `${fill * 100}%` }}>
+        <StarShape className="size-4 max-w-none text-star" />
+      </span>
+    </span>
   )
 }
 

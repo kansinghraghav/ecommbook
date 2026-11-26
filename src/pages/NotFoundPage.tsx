@@ -1,8 +1,11 @@
 import { Link } from 'react-router-dom'
 import { buttonStyles } from '@/shared/components/ui/Button'
 import { Container } from '@/shared/components/ui/Container'
+import { useDocumentTitle } from '@/shared/hooks/useDocumentTitle'
 
 export default function NotFoundPage() {
+  useDocumentTitle('Page not found')
+
   return (
     <Container className="py-20 text-center">
       <p className="font-serif text-6xl font-semibold text-accent">404</p>

@@ -19,7 +19,7 @@ export default function HomePage() {
       <Section title="Featured books" subtitle="Staff favourites this season" action={{ to: '/books', label: 'View all' }}>
         {featured.status === 'loading' && <BookCarouselSkeleton />}
         {featured.status === 'error' && <ErrorState onRetry={featured.retry} />}
-        {featured.status === 'success' && <BookCarousel books={featured.data} label="Featured books" />}
+        {featured.status === 'success' && <BookCarousel books={featured.data} label="Featured books carousel" />}
       </Section>
 
       <Section title="Best sellers" subtitle="What everyone is reading right now" className="bg-sand">

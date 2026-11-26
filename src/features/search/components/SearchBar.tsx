@@ -1,5 +1,6 @@
 import { useEffect, useEffectEvent, useId, useRef, useState, type FormEvent } from 'react'
 import { useLocation } from 'react-router-dom'
+import { CloseIcon } from '@/shared/components/ui/CloseIcon'
 import { useDebouncedValue } from '@/shared/hooks/useDebouncedValue'
 import { cn } from '@/shared/lib/cn'
 import { SEARCH_PATH, useSearchQuery } from '../hooks/useSearchQuery'
@@ -98,9 +99,7 @@ export function SearchBar({ className, focusOnMount, onSubmitted }: SearchBarPro
           aria-label="Clear search"
           className="absolute top-0 right-0 flex size-11 items-center justify-center rounded-md text-ink-muted hover:text-ink"
         >
-          <svg viewBox="0 0 24 24" className="size-5" fill="none" stroke="currentColor" strokeWidth="1.75" strokeLinecap="round" aria-hidden="true" focusable="false">
-            <path d="M6 6l12 12M18 6 6 18" />
-          </svg>
+          <CloseIcon className="size-5" />
         </button>
       )}
     </form>

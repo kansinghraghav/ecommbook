@@ -3,8 +3,11 @@ import { CartItemRow, CartSummary, useCartItems, useCartStore, useCartTotals } f
 import { Button, buttonStyles } from '@/shared/components/ui/Button'
 import { Container } from '@/shared/components/ui/Container'
 import { EmptyState } from '@/shared/components/ui/EmptyState'
+import { useDocumentTitle } from '@/shared/hooks/useDocumentTitle'
 
 export default function CartPage() {
+  useDocumentTitle('Your cart')
+
   const items = useCartItems()
   const totals = useCartTotals()
   const clearCart = useCartStore((state) => state.clearCart)

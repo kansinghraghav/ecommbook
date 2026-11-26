@@ -1,4 +1,3 @@
-import { useEffect } from 'react'
 import { Link, useParams } from 'react-router-dom'
 import { BookDetails, RelatedBooks, useBook } from '@/features/books'
 import { useCategories } from '@/features/categories'
@@ -8,6 +7,7 @@ import { Container } from '@/shared/components/ui/Container'
 import { EmptyState } from '@/shared/components/ui/EmptyState'
 import { ErrorState } from '@/shared/components/ui/ErrorState'
 import { Skeleton } from '@/shared/components/ui/Skeleton'
+import { useDocumentTitle } from '@/shared/hooks/useDocumentTitle'
 
 function DetailsSkeleton() {
   return (
@@ -34,12 +34,7 @@ export default function BookDetailsPage() {
   const book = bookState.status === 'success' ? bookState.data : null
   const category = categoriesState.data?.find((candidate) => candidate.id === book?.categoryId)
 
-  useEffect(() => {
-    document.title = book ? `${book.title} by ${book.author} | Folio` : 'Folio'
-    return () => {
-      document.title = 'Folio'
-    }
-  }, [book])
+  useDocumentTitle(book ? `${book.title} by ${book.author}` : undefined)
 
   if (bookState.status === 'error') {
     return (

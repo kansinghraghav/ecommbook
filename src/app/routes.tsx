@@ -1,11 +1,12 @@
-import { createBrowserRouter } from 'react-router-dom'
+import type { RouteObject } from 'react-router-dom'
 import { RootLayout } from './layouts/RootLayout'
 import RouteErrorPage from '@/pages/RouteErrorPage'
 
 /**
  * Pages are lazy-loaded so each route ships its own chunk.
+ * Kept separate from `router.tsx` so tests can mount the real route table in a memory router.
  */
-export const router = createBrowserRouter([
+export const routes: RouteObject[] = [
   {
     path: '/',
     element: <RootLayout />,
@@ -20,4 +21,4 @@ export const router = createBrowserRouter([
       { path: '*', lazy: async () => ({ Component: (await import('@/pages/NotFoundPage')).default }) },
     ],
   },
-])
+]

@@ -6,6 +6,7 @@ import { Button, buttonStyles } from '@/shared/components/ui/Button'
 import { Container } from '@/shared/components/ui/Container'
 import { EmptyState } from '@/shared/components/ui/EmptyState'
 import { ErrorState } from '@/shared/components/ui/ErrorState'
+import { useDocumentTitle } from '@/shared/hooks/useDocumentTitle'
 
 /** Category shortcuts shown when there is nothing to display, so the user always has a next step. */
 function BrowseCategories() {
@@ -31,6 +32,8 @@ function BrowseCategories() {
 export default function SearchPage() {
   const { query, setQuery } = useSearchQuery()
   const search = useBookSearch(query)
+  useDocumentTitle(query ? `Search: ${query}` : 'Search')
+
   const clearSearch = () => setQuery('', { replace: true })
 
   if (query === '') {

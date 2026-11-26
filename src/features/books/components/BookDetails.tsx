@@ -1,14 +1,13 @@
 import { useEffect, useRef, useState } from 'react'
 import { Link } from 'react-router-dom'
 import { AddToCartButton, maxQuantityFor, useCartItemQuantity } from '@/features/cart'
-import { Badge } from '@/shared/components/ui/Badge'
 import { BookCover } from '@/shared/components/ui/BookCover'
 import { Price } from '@/shared/components/ui/Price'
 import { QuantityStepper } from '@/shared/components/ui/QuantityStepper'
 import { Rating } from '@/shared/components/ui/Rating'
 import { cn } from '@/shared/lib/cn'
-import { discountPercent } from '../lib/discount'
 import type { Book } from '../types'
+import { BookBadges } from './BookBadges'
 
 export interface BookDetailsProps {
   book: Book
@@ -39,7 +38,6 @@ export function BookDetails({ book, category }: BookDetailsProps) {
   // Remaining capacity shrinks as copies are added, so the chosen quantity is derived, not synced via an effect.
   const remaining = Math.max(maxQuantityFor(book.stock) - inCart, 0)
   const quantity = Math.min(Math.max(requested, 1), Math.max(remaining, 1))
-  const discount = discountPercent(book)
 
   // On small screens a sticky bar appears once the inline add-to-cart scrolls out of view.
   useEffect(() => {
@@ -61,9 +59,7 @@ export function BookDetails({ book, category }: BookDetailsProps) {
 
       <div className="mt-8 min-w-0 lg:mt-0">
         <div className="flex flex-wrap gap-1.5">
-          {book.bestsellerRank && book.bestsellerRank <= 3 && <Badge tone="primary">Bestseller</Badge>}
-          {book.isNew && <Badge tone="accent">New</Badge>}
-          {discount !== null && <Badge tone="neutral">−{discount}%</Badge>}
+          <BookBadges book={book} />
         </div>
 
         <h1 className="mt-3 text-3xl leading-tight text-balance sm:text-4xl lg:text-[2.75rem]">{book.title}</h1>

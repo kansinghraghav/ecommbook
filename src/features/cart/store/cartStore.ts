@@ -1,9 +1,37 @@
 import { create } from 'zustand'
-import { persist } from 'zustand/middleware'
+import { createJSONStorage, persist, type StateStorage } from 'zustand/middleware'
 import type { CartBookInput, CartItem } from '../types'
 import { clampQuantity, maxQuantityFor, sanitizeCartItems } from '../lib/cartRules'
 
 export const CART_STORAGE_KEY = 'folio-cart'
+
+/**
+ * localStorage can throw (quota exceeded, Safari private mode, blocked storage). Persisting is
+ * best effort: if it fails the cart keeps working in memory instead of crashing the click handler.
+ */
+const safeStorage: StateStorage = {
+  getItem: (name) => {
+    try {
+      return window.localStorage.getItem(name)
+    } catch {
+      return null
+    }
+  },
+  setItem: (name, value) => {
+    try {
+      window.localStorage.setItem(name, value)
+    } catch {
+      // Ignored on purpose: see above.
+    }
+  },
+  removeItem: (name) => {
+    try {
+      window.localStorage.removeItem(name)
+    } catch {
+      // Ignored on purpose: see above.
+    }
+  },
+}
 
 interface CartState {
   items: CartItem[]
@@ -54,6 +82,7 @@ export const useCartStore = create<CartState>()(
     }),
     {
       name: CART_STORAGE_KEY,
+      storage: createJSONStorage(() => safeStorage),
       version: 1,
       partialize: (state) => ({ items: state.items }),
       // Never trust what comes out of localStorage: validate and repair it on load.

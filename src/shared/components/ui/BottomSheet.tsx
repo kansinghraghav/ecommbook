@@ -1,4 +1,5 @@
-import { useEffect, useRef } from 'react'
+import { useModalDialog } from '@/shared/hooks/useModalDialog'
+import { CloseIcon } from './CloseIcon'
 import { IconButton } from './IconButton'
 
 interface BottomSheetProps {
@@ -15,14 +16,7 @@ interface BottomSheetProps {
  * trapping, Esc-to-close, an inert background and focus restoration.
  */
 export function BottomSheet({ open, onClose, title, footer, children }: BottomSheetProps) {
-  const dialogRef = useRef<HTMLDialogElement>(null)
-
-  useEffect(() => {
-    const dialog = dialogRef.current
-    if (!dialog) return
-    if (open && !dialog.open) dialog.showModal()
-    if (!open && dialog.open) dialog.close()
-  }, [open])
+  const dialogRef = useModalDialog(open)
 
   return (
     // Backdrop click is a mouse convenience only; Esc and the close button cover keyboard users.
@@ -39,9 +33,7 @@ export function BottomSheet({ open, onClose, title, footer, children }: BottomSh
       <div className="flex items-center justify-between border-b border-line py-2 pr-2 pl-4">
         <h2 className="font-sans text-lg font-semibold">{title}</h2>
         <IconButton label={`Close ${title.toLowerCase()}`} onClick={onClose}>
-          <svg viewBox="0 0 24 24" className="size-6" fill="none" stroke="currentColor" strokeWidth="1.75" strokeLinecap="round" aria-hidden="true" focusable="false">
-            <path d="M6 6l12 12M18 6 6 18" />
-          </svg>
+          <CloseIcon />
         </IconButton>
       </div>
       <div className="flex-1 overflow-y-auto p-4">{children}</div>

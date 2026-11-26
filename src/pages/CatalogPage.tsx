@@ -7,6 +7,7 @@ import { Container } from '@/shared/components/ui/Container'
 import { EmptyState } from '@/shared/components/ui/EmptyState'
 import { ErrorState } from '@/shared/components/ui/ErrorState'
 import { Skeleton } from '@/shared/components/ui/Skeleton'
+import { useDocumentTitle } from '@/shared/hooks/useDocumentTitle'
 import { ActiveFilters, type ActiveFilter } from './catalog/ActiveFilters'
 import { buildCatalogView } from './catalog/buildCatalogView'
 import { FilterPanel } from './catalog/FilterPanel'
@@ -30,6 +31,8 @@ export default function CatalogPage() {
     () => (books && categories ? buildCatalogView({ books, categories, categorySlug, genres, sort }) : undefined),
     [books, categories, categorySlug, genres, sort],
   )
+
+  useDocumentTitle(view ? (view.category?.name ?? 'All books') : undefined)
 
   if (booksState.status === 'error' || categoriesState.status === 'error') {
     const retry = () => {

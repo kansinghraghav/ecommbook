@@ -1,13 +1,12 @@
 import { memo } from 'react'
 import { Link } from 'react-router-dom'
 import { AddToCartButton } from '@/features/cart'
-import { Badge } from '@/shared/components/ui/Badge'
 import { BookCover } from '@/shared/components/ui/BookCover'
 import { Price } from '@/shared/components/ui/Price'
 import { Rating } from '@/shared/components/ui/Rating'
 import { cn } from '@/shared/lib/cn'
-import { discountPercent } from '../lib/discount'
 import type { Book } from '../types'
+import { BookBadges } from './BookBadges'
 
 export interface BookCardProps {
   book: Book
@@ -19,8 +18,6 @@ export interface BookCardProps {
  * card is one click target, while "Add to cart" stays a separate focusable button.
  */
 function BookCardBase({ book, className }: BookCardProps) {
-  const discount = discountPercent(book)
-
   return (
     <article
       className={cn(
@@ -31,9 +28,7 @@ function BookCardBase({ book, className }: BookCardProps) {
       <div className="relative">
         <BookCover title={book.title} author={book.author} theme={book.cover} decorative />
         <div className="absolute top-2 left-2 flex flex-col items-start gap-1">
-          {book.bestsellerRank && book.bestsellerRank <= 3 && <Badge tone="primary">Bestseller</Badge>}
-          {book.isNew && <Badge tone="accent">New</Badge>}
-          {discount !== null && <Badge tone="neutral">−{discount}%</Badge>}
+          <BookBadges book={book} />
         </div>
       </div>
 

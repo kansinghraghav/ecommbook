@@ -1,3 +1,5 @@
+import { CloseIcon } from '@/shared/components/ui/CloseIcon'
+
 export interface ActiveFilter {
   key: string
   label: string
@@ -19,9 +21,7 @@ export function ActiveFilters({ filters, onClearAll }: { filters: readonly Activ
             className="inline-flex min-h-11 items-center gap-2 rounded-full border border-line bg-surface px-4 text-sm font-medium transition-colors hover:bg-sand"
           >
             {filter.label}
-            <svg viewBox="0 0 24 24" className="size-4" fill="none" stroke="currentColor" strokeWidth="2" strokeLinecap="round" aria-hidden="true" focusable="false">
-              <path d="M6 6l12 12M18 6 6 18" />
-            </svg>
+            <CloseIcon className="size-4" strokeWidth={2} />
           </button>
         </li>
       ))}

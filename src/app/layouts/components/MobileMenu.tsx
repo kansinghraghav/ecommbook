@@ -1,7 +1,8 @@
-import { useEffect, useRef } from 'react'
 import { Link, NavLink } from 'react-router-dom'
 import type { Category } from '@/features/categories'
+import { CloseIcon } from '@/shared/components/ui/CloseIcon'
 import { IconButton } from '@/shared/components/ui/IconButton'
+import { useModalDialog } from '@/shared/hooks/useModalDialog'
 import { cn } from '@/shared/lib/cn'
 
 interface MobileMenuProps {
@@ -21,14 +22,7 @@ const linkClass = ({ isActive }: { isActive: boolean }) =>
  * provides focus trapping, Esc-to-close, inert background and focus restoration.
  */
 export function MobileMenu({ open, onClose, categories }: MobileMenuProps) {
-  const dialogRef = useRef<HTMLDialogElement>(null)
-
-  useEffect(() => {
-    const dialog = dialogRef.current
-    if (!dialog) return
-    if (open && !dialog.open) dialog.showModal()
-    if (!open && dialog.open) dialog.close()
-  }, [open])
+  const dialogRef = useModalDialog(open)
 
   return (
     // Backdrop click is a mouse convenience only; Esc and the close button cover keyboard users.
@@ -49,9 +43,7 @@ export function MobileMenu({ open, onClose, categories }: MobileMenuProps) {
             Folio
           </Link>
           <IconButton label="Close menu" onClick={onClose}>
-            <svg viewBox="0 0 24 24" className="size-6" fill="none" stroke="currentColor" strokeWidth="1.75" strokeLinecap="round" aria-hidden="true" focusable="false">
-              <path d="M6 6l12 12M18 6 6 18" />
-            </svg>
+            <CloseIcon />
           </IconButton>
         </div>
         <nav aria-label="Mobile" className="flex-1 overflow-y-auto p-3">
