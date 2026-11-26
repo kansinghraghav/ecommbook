@@ -13,7 +13,7 @@ export function Footer() {
     <footer className="mt-auto border-t border-line bg-surface">
       <Container className="grid gap-8 py-12 md:grid-cols-[2fr_1fr]">
         <div>
-          <p className="font-serif text-2xl font-semibold text-primary">Folio</p>
+          <p className="font-serif text-2xl font-semibold text-primary">BookNest</p>
           <p className="mt-2 max-w-sm text-ink-muted">
             A small, carefully curated bookshop. Stories, ideas and the occasional rediscovered classic.
           </p>
@@ -31,7 +31,7 @@ export function Footer() {
         </nav>
       </Container>
       <div className="border-t border-line py-4 text-center text-sm text-ink-muted">
-        © {new Date().getFullYear()} Folio Books. Demo storefront.
+        © {new Date().getFullYear()} BookNest. Demo storefront.
       </div>
     </footer>
   )

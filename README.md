@@ -1,6 +1,6 @@
-# Folio: eCommerce bookstore
+# BookNest: eCommerce bookstore
 
-Folio is a responsive online bookstore frontend built with **React 19 and TypeScript**. Browse and search books, view details, and manage a shopping cart. There is no backend: data comes from an in-memory mock service layer, so the app runs with no setup beyond `npm install`.
+BookNest is a responsive online bookstore frontend built with **React 19 and TypeScript**. Browse and search books, view details, and manage a shopping cart. There is no backend: data comes from an in-memory mock service layer, so the app runs with no setup beyond `npm install`.
 
 ## Features
 
@@ -107,5 +107,5 @@ Data access is behind small service interfaces (for example `BookService` in `sr
 ## Troubleshooting
 
 - **Port 5173 is busy**: Vite picks the next free port, or stop the other process.
-- **Cart looks stale**: the cart is stored under the `folio-cart` key in `localStorage`. Clear it in your browser's dev tools to reset.
+- **Cart looks stale**: the cart is stored under the `booknest-cart` key in `localStorage`. Clear it in your browser's dev tools to reset.
 - **Tests time out on a slow machine**: integration tests mount the whole app with mock latency. The timeout is set in `vite.config.ts` (`test.testTimeout`).

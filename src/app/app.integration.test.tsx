@@ -90,7 +90,7 @@ describe('Catalog listing and filtering', () => {
     expect(await main().findByRole('heading', { level: 1, name: 'All books' })).toBeInTheDocument()
     expect(await main().findByText(`${books.length} books`)).toBeInTheDocument()
     expect(main().getAllByRole('heading', { level: 3 })).toHaveLength(books.length)
-    expect(document.title).toBe('All books | Folio')
+    expect(document.title).toBe('All books | BookNest')
   })
 
   it('shows only the category’s books on /category/:slug', async () => {
@@ -239,7 +239,7 @@ describe('Search', () => {
     expect(await main().findByText('1 book found')).toBeInTheDocument()
     expect(router.state.location.pathname).toBe('/search')
     expect(router.state.location.search).toBe('?q=salt')
-    expect(document.title).toBe('Search: salt | Folio')
+    expect(document.title).toBe('Search: salt | BookNest')
   })
 
   it('submits with Enter immediately', async () => {
@@ -282,7 +282,7 @@ describe('Book details', () => {
     expect(main().getByText(/Three generations of a coastal family/)).toBeInTheDocument()
     expect(main().getByText('In stock')).toBeInTheDocument()
     expect(main().getByText('368')).toBeInTheDocument()
-    expect(document.title).toBe('The Salt Orchard by Marguerite Voss | Folio')
+    expect(document.title).toBe('The Salt Orchard by Marguerite Voss | BookNest')
   })
 
   it('links back through breadcrumbs and category chips', async () => {
@@ -365,7 +365,7 @@ describe('Cart page', () => {
     await open('/cart')
     expect(await main().findByText('Your cart is empty')).toBeInTheDocument()
     expect(main().getByRole('link', { name: 'All books' })).toHaveAttribute('href', '/books')
-    expect(document.title).toBe('Your cart | Folio')
+    expect(document.title).toBe('Your cart | BookNest')
   })
 
   it('lists items and computes subtotal, shipping and total', async () => {
@@ -442,7 +442,7 @@ describe('Cart page', () => {
     const user = userEvent.setup()
     await open('/books/the-salt-orchard')
     await user.click(await main().findByRole('button', { name: 'Add The Salt Orchard to cart' }))
-    expect(window.localStorage.getItem('folio-cart')).toContain('the-salt-orchard')
+    expect(window.localStorage.getItem('booknest-cart')).toContain('the-salt-orchard')
   })
 
   it('works end to end: add from the catalog, open the cart from the header, adjust, remove', async () => {
@@ -469,6 +469,6 @@ describe('Unknown routes', () => {
     await open('/definitely/not/a/page')
     expect(await main().findByRole('heading', { level: 1, name: 'Page not found' })).toBeInTheDocument()
     expect(main().getByRole('link', { name: 'Back to home' })).toHaveAttribute('href', '/')
-    expect(document.title).toBe('Page not found | Folio')
+    expect(document.title).toBe('Page not found | BookNest')
   })
 })

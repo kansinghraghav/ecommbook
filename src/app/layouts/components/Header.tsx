@@ -61,7 +61,7 @@ export function Header() {
         </IconButton>
 
         <Link to="/" className="inline-flex min-h-11 items-center font-serif text-2xl font-semibold tracking-tight text-primary">
-          Folio
+          BookNest
         </Link>
 
         <nav aria-label="Primary" className="hidden lg:block">

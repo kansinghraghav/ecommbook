@@ -74,10 +74,10 @@ describe('useDebouncedValue', () => {
 })
 
 describe('useDocumentTitle', () => {
-  it('sets "<title> | Folio" and restores the previous title on unmount', () => {
+  it('sets "<title> | BookNest" and restores the previous title on unmount', () => {
     document.title = 'Original'
     const { unmount } = renderHook(() => useDocumentTitle('Cart'))
-    expect(document.title).toBe('Cart | Folio')
+    expect(document.title).toBe('Cart | BookNest')
     unmount()
     expect(document.title).toBe('Original')
   })

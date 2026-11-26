@@ -3,7 +3,7 @@ import { createJSONStorage, persist, type StateStorage } from 'zustand/middlewar
 import type { CartBookInput, CartItem } from '../types'
 import { clampQuantity, maxQuantityFor, sanitizeCartItems } from '../lib/cartRules'
 
-export const CART_STORAGE_KEY = 'folio-cart'
+export const CART_STORAGE_KEY = 'booknest-cart'
 
 /**
  * localStorage can throw (quota exceeded, Safari private mode, blocked storage). Persisting is

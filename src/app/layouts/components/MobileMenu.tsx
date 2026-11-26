@@ -40,7 +40,7 @@ export function MobileMenu({ open, onClose, categories }: MobileMenuProps) {
       <div className="flex h-full flex-col">
         <div className="flex items-center justify-between border-b border-line px-4 py-2">
           <Link to="/" onClick={onClose} className="inline-flex min-h-11 items-center font-serif text-2xl font-semibold text-primary">
-            Folio
+            BookNest
           </Link>
           <IconButton label="Close menu" onClick={onClose}>
             <CloseIcon />
